@@ -18,7 +18,7 @@ Available addons
 ----------------
 addon | version | maintainers | summary
 --- | --- | --- | ---
-[ssi_cost_accounting](ssi_cost_accounting/) | 14.0.2.6.3 |  | Cost Accounting
+[ssi_cost_accounting](ssi_cost_accounting/) | 14.0.2.6.4 |  | Cost Accounting
 
 [//]: # (end addons)
 
