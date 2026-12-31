@@ -14,6 +14,50 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: ssi_cost_accounting
+#: code:addons/ssi_cost_accounting/wizards/merge_analytic_account.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Merge Analytic Accounts\n"
+"Database ID: %s\n"
+"Problem: At least 2 analytic accounts must be selected to merge\n"
+"Solution: Select 2 or more analytic accounts before merging\n"
+msgstr ""
+
+#. module: ssi_cost_accounting
+#: code:addons/ssi_cost_accounting/wizards/merge_analytic_account.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Merge Analytic Accounts\n"
+"Database ID: %s\n"
+"Problem: Destination account %s is not part of the selected accounts\n"
+"Solution: Pick a destination account among the selected ones\n"
+msgstr ""
+
+#. module: ssi_cost_accounting
+#: code:addons/ssi_cost_accounting/wizards/merge_analytic_account.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Merge Analytic Accounts\n"
+"Database ID: %s\n"
+"Problem: Selected accounts include a parent and one of its descendants\n"
+"Solution: Remove the parent or the descendant account from the selection\n"
+msgstr ""
+
+#. module: ssi_cost_accounting
+#: code:addons/ssi_cost_accounting/wizards/merge_analytic_account.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Merge Analytic Accounts\n"
+"Database ID: %s\n"
+"Problem: Selected analytic accounts belong to different companies\n"
+"Solution: Select analytic accounts that all belong to the same company\n"
+msgstr ""
+
+#. module: ssi_cost_accounting
 #: model_terms:ir.ui.view,arch_db:ssi_cost_accounting.cost_accounting_settings_view_form
 msgid ""
 "<span class=\"searchIcon\"><i class=\"fa fa-search\" role=\"img\" aria-"
