@@ -1,8 +1,8 @@
 # Edit Account
 
-> **Module:** ssi_cost_accounting
+> **Module:** `ssi_cost_accounting`
 >
-> **Extends:** Odoo core (`account` module) — model `account.account`, action `02-edit`
+> **Extends:** `ssi_financial_accounting` — model `account.account`, action `02-edit`
 
 ## Additional Pre-Condition
 
