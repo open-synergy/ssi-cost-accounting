@@ -133,15 +133,18 @@ class MergeAnalyticAccount(models.TransientModel):
         :raises UserError: when fewer than two accounts are selected
         """
         if len(self.analytic_account_ids) < 2:
-            error_message = """
+            error_message = (
+                _(
+                    """
 Context: Merge Analytic Accounts
 Database ID: %s
 Problem: At least 2 analytic accounts must be selected to merge
 Solution: Select 2 or more analytic accounts before merging
-""" % (
-                self.id,
+"""
+                )
+                % (self.id,)
             )
-            raise UserError(_(error_message))
+            raise UserError(error_message)
 
     def _check_destination_in_selection(self):
         """Require the destination to be one of the selected accounts.
@@ -149,16 +152,21 @@ Solution: Select 2 or more analytic accounts before merging
         :raises UserError: when the destination is not selected
         """
         if self.dst_analytic_account_id not in self.analytic_account_ids:
-            error_message = """
+            error_message = (
+                _(
+                    """
 Context: Merge Analytic Accounts
 Database ID: %s
 Problem: Destination account %s is not part of the selected accounts
 Solution: Pick a destination account among the selected ones
-""" % (
-                self.dst_analytic_account_id.id,
-                self.dst_analytic_account_id.display_name,
+"""
+                )
+                % (
+                    self.dst_analytic_account_id.id,
+                    self.dst_analytic_account_id.display_name,
+                )
             )
-            raise UserError(_(error_message))
+            raise UserError(error_message)
 
     def _check_same_company(self):
         """Require every selected account to share one company.
@@ -176,16 +184,19 @@ Solution: Pick a destination account among the selected ones
         """
         company_ids = {account.company_id.id for account in self.analytic_account_ids}
         if len(company_ids) > 1:
-            error_message = """
+            error_message = (
+                _(
+                    """
 Context: Merge Analytic Accounts
 Database ID: %s
 Problem: Selected analytic accounts belong to different companies
 Solution: Select analytic accounts that all belong to the same \
 company
-""" % (
-                self.id,
+"""
+                )
+                % (self.id,)
             )
-            raise UserError(_(error_message))
+            raise UserError(error_message)
 
     def _check_no_parent_child_pair(self):
         """Require no parent/child pair among the selected accounts.
@@ -204,17 +215,20 @@ company
             child_ids |= Account.search([("id", "child_of", account.id)]) - account
         offenders = self.analytic_account_ids & child_ids
         if offenders:
-            error_message = """
+            error_message = (
+                _(
+                    """
 Context: Merge Analytic Accounts
 Database ID: %s
 Problem: Selected accounts include a parent and one of its \
 descendants
 Solution: Remove the parent or the descendant account from the \
 selection
-""" % (
-                offenders.ids,
+"""
+                )
+                % (offenders.ids,)
             )
-            raise UserError(_(error_message))
+            raise UserError(error_message)
 
     def _get_fk_on(self, table):
         """Return every Many2one/Many2many relation pointing at *table*.
